@@ -1,0 +1,11 @@
+{
+  "name": "primer-agente",
+  "private": true,
+  "version": "1.0.0",
+  "license": "ISC",
+  "author": "Gian",
+  "workspaces":[
+    "backend",
+    "frontend/chatbot"
+  ]
+}
