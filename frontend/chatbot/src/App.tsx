@@ -12,6 +12,14 @@ function App() {
     const { showArrow, scrollToBottom } =
         useScrollDown(messagesContainer, messages);
 
+       function handleKeyDown(event:React.KeyboardEvent<HTMLTextAreaElement>){
+          if(event.key==='Enter' && !event.shiftKey){
+            event.preventDefault()
+            event.currentTarget.form?.requestSubmit()
+          }
+
+        }
+
 
     const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -81,6 +89,7 @@ function App() {
                 <form className="chat-form" onSubmit={updateList}>
                     <textarea
                         disabled={Loading}
+                         onKeyDown={handleKeyDown}
                         ref={textareaRef}
                         value={input}
                         onChange={handleInput}
