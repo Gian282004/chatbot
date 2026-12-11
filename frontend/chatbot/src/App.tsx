@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import {useRef, useState } from "react";
 import "./App.css";
 import type { Messages } from "./interfaces/Messages";
 import { sendMessage } from "./services/chatbot";

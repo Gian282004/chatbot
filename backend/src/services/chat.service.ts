@@ -1,8 +1,8 @@
 import "dotenv/config"
 import Anthropic from "@anthropic-ai/sdk";
 import { MessageParam } from "@anthropic-ai/sdk/resources";
-const client=new Anthropic({
-    apiKey:process.env.ANTHROPIC_API_KEY
+const client = new Anthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY
 })
 
 
@@ -27,41 +27,40 @@ Sin embargo, tus respuestas no tienen que ser siempre correctas, y si el usuario
 `;
 let messages: MessageParam[] = [];
 
-function add_user_messages(text:string)
-{
-  const user_message: MessageParam={role:'user', content:text}
+function add_user_messages(text: string) {
+  const user_message: MessageParam = { role: 'user', content: text }
   messages.push(user_message)
 }
 
 function add_assistant_message(
   text: string
 ) {
-  const assistant_message :MessageParam  = {
+  const assistant_message: MessageParam = {
     role: "assistant",
     content: text
   };
 
   messages.push(assistant_message);
 }
-export async function chat(text:string): Promise<string> {
-    add_user_messages(text)
-    const message = await client.messages.create({
-        max_tokens: 1024,
-        messages,
-        model: "claude-haiku-5-5",
-        system:systemData
-    });
+export async function chat(text: string): Promise<string> {
+  add_user_messages(text)
+  const message = await client.messages.create({
+    max_tokens: 1024,
+    messages,
+    model: "claude-haiku-5-5",
+    system: systemData
+  });
 
-   const textBlock = message.content.find(
-        block => block.type === "text"
-    );
+  const textBlock = message.content.find(
+    block => block.type === "text"
+  );
 
-    if (!textBlock) {
-        throw new Error("Claude no devolvió texto");
-    }
+  if (!textBlock) {
+    throw new Error("Claude no devolvió texto");
+  }
 
-    add_assistant_message(textBlock.text);
-    return textBlock.text;   
+  add_assistant_message(textBlock.text);
+  return textBlock.text;
 }
 
 
