@@ -66,11 +66,14 @@ function App() {
                 }
                     , 3000)
             }
-
-            setMessages(prev => [
+            else{
+                setMessages(prev => [
                 ...prev,
                 { role: "assistant", content: res.response }
             ]);
+            }
+
+          
         } catch (error) {
             console.error("Error al enviar el mensaje:", error);
         }
