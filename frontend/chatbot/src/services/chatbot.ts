@@ -3,7 +3,7 @@ import type { ChatResponse } from "../interfaces/ChatResponse";
 
 export async function sendMessage(message: string): Promise<ChatResponse> {
 
-    const data = await fetch("http://localhost:3000/api/chat", {
+    const data = await fetch("https://chatbot-751x.onrender.com/api/chat", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
