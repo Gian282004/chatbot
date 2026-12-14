@@ -58,6 +58,7 @@ function App() {
             if(res.contextReset)
             {
                setToast(true)
+               setMessages([])
                setTimeout(()=>{
                 setToast(false)
             }
@@ -118,7 +119,7 @@ function App() {
             </div>
             {toast && (
     <div className="toast-message">
-        Se reinició el contexto para optimizar los costos de la demo.
+        Se reinició el contexto y los mensajes para optimizar los costos de la demo.
     </div>
 )}
         </main>
