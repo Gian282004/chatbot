@@ -7,7 +7,7 @@ const app = express();
 
 //Permitimos a traves de CORS acceso desde :5173 que es vite
 app.use(cors({
-    origin:'http://localhost:5173'
+    origin:'https://chatbotgian.netlify.app'
 }))
 
 // Permite recibir JSON en el body de las solicitudes
