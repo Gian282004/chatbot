@@ -1,4 +1,4 @@
-import {useRef, useState } from "react";
+import { useRef, useState } from "react";
 import "./App.css";
 import type { Messages } from "./interfaces/Messages";
 import { sendMessage } from "./services/chatbot";
@@ -13,13 +13,13 @@ function App() {
     const { showArrow, scrollToBottom } =
         useScrollDown(messagesContainer, messages);
 
-       function handleKeyDown(event:React.KeyboardEvent<HTMLTextAreaElement>){
-          if(event.key==='Enter' && !event.shiftKey){
+    function handleKeyDown(event: React.KeyboardEvent<HTMLTextAreaElement>) {
+        if (event.key === 'Enter' && !event.shiftKey) {
             event.preventDefault()
             event.currentTarget.form?.requestSubmit()
-          }
-
         }
+
+    }
 
 
     const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -31,8 +31,8 @@ function App() {
         textarea.style.height = "auto";
         textarea.style.height = `${Math.min(textarea.scrollHeight, 200)}px`;
 
-        textarea.style.overflowY= 
-        textarea.scrollHeight > 200 ? 'auto' : 'hidden'
+        textarea.style.overflowY =
+            textarea.scrollHeight > 200 ? 'auto' : 'hidden'
 
     }
 
@@ -55,14 +55,16 @@ function App() {
 
         try {
             const res = await sendMessage(message);
-            if(res.contextReset)
-            {
-               setToast(true)
-               setMessages([])
-               setTimeout(()=>{
-                setToast(false)
-            }
-               ,3000)
+            if (res.contextReset) {
+                setToast(true)
+                setMessages([
+                    { role: "user", content: message },
+                    { role: "assistant", content: res.response }
+                ]);
+                setTimeout(() => {
+                    setToast(false)
+                }
+                    , 3000)
             }
 
             setMessages(prev => [
@@ -99,7 +101,7 @@ function App() {
                 <form className="chat-form" onSubmit={updateList}>
                     <textarea
                         disabled={Loading}
-                         onKeyDown={handleKeyDown}
+                        onKeyDown={handleKeyDown}
                         ref={textareaRef}
                         value={input}
                         onChange={handleInput}
@@ -118,10 +120,10 @@ function App() {
                 )}
             </div>
             {toast && (
-    <div className="toast-message">
-        Se reinició el contexto y los mensajes para optimizar los costos de la demo.
-    </div>
-)}
+                <div className="toast-message">
+                    Se reinició el contexto y los mensajes para optimizar los costos de la demo.
+                </div>
+            )}
         </main>
     );
 }
