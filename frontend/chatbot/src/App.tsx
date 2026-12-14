@@ -6,6 +6,7 @@ import { useScrollDown } from "./hooks/useScrollDown";
 
 function App() {
     const [messages, setMessages] = useState<Messages[]>([]);
+    const [toast, setToast] = useState(false);
     const [input, setInput] = useState("");
     const [Loading, setLoading] = useState(false)
     const messagesContainer = useRef<HTMLDivElement>(null)
@@ -56,7 +57,11 @@ function App() {
             const res = await sendMessage(message);
             if(res.contextReset)
             {
-                alert("Se ha reiniciado el chat con el afin de abaratar costos para la demo")
+               setToast(true)
+               setTimeout(()=>{
+                setToast(false)
+            }
+               ,3000)
             }
 
             setMessages(prev => [
@@ -111,6 +116,11 @@ function App() {
                     </button>
                 )}
             </div>
+            {toast && (
+    <div className="toast-message">
+        Se reinició el contexto para optimizar los costos de la demo.
+    </div>
+)}
         </main>
     );
 }
