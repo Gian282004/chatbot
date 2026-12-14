@@ -54,6 +54,10 @@ function App() {
 
         try {
             const res = await sendMessage(message);
+            if(res.contextReset)
+            {
+                alert("Se ha reiniciado el chat con el afin de abaratar costos para la demo")
+            }
 
             setMessages(prev => [
                 ...prev,

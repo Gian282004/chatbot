@@ -27,6 +27,22 @@ Sin embargo, tus respuestas no tienen que ser siempre correctas, y si el usuario
 `;
 let messages: MessageParam[] = [];
 
+
+ function  resetMessagesForCheaperContext():MessageParam[] {
+  return  messages.splice(0)
+ } 
+
+ function checkMessagesLength(messages:MessageParam[]):boolean
+ {
+  if (messages.length>10)
+  {
+    resetMessagesForCheaperContext()
+    return true
+  }
+  return false
+ }
+
+
 function add_user_messages(text: string) {
   const user_message: MessageParam = { role: 'user', content: text }
   messages.push(user_message)
@@ -42,7 +58,8 @@ function add_assistant_message(
 
   messages.push(assistant_message);
 }
-export async function chat(text: string): Promise<string> {
+export async function chat(text: string): Promise<{textblock:string, reset:boolean}> {
+   const wasReset=checkMessagesLength(messages)
   add_user_messages(text)
   const message = await client.messages.create({
     max_tokens: 1024,
@@ -60,7 +77,7 @@ export async function chat(text: string): Promise<string> {
   }
 
   add_assistant_message(textBlock.text);
-  return textBlock.text;
+  return {textblock:textBlock.text, reset:wasReset};
 }
 
 

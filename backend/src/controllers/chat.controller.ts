@@ -8,6 +8,7 @@ interface ChatRequest {
 
 interface ChatResponse {
   response: string;
+  contextReset:boolean | null
 }
 
 
@@ -18,12 +19,13 @@ export async function sendMessage(req:Request<{}, any, ChatRequest>, res:Respons
     const userMessage=req.body.message
     if(!userMessage || typeof userMessage !=='string')
     {
-        return res.status(400).json({response:"Mensaje obligatorio"})
+        return res.status(400).json({response:"Mensaje obligatorio", contextReset:null})
     }
 
     const answer= await chat(userMessage)
     return res.status(200).json({
-        response:answer
+        response:answer.textblock,
+        contextReset:answer.reset
     })
 
     }
@@ -31,7 +33,8 @@ export async function sendMessage(req:Request<{}, any, ChatRequest>, res:Respons
     {
         console.error(error)
         return res.status(500).json({
-            response:'Error interno en el servidor'
+            response:'Error interno en el servidor',
+            contextReset:null
         })
     }
 
