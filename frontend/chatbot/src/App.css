@@ -190,21 +190,14 @@ body {
 /* MOBILE */
 
 @media (max-width: 600px) {
-    .page {
-        padding: 0;
-    }
-
+    
     .chat-container {
-        height: 100dvh;
-        max-height: none;
-        border-radius: 0;
+        height: 90dvh;
+    
     }
 
     .message-bubble {
         max-width: 90%;
     }
 
-    .chat-form {
-        padding: 12px;
-    }
 }
