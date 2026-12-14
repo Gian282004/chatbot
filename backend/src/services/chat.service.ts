@@ -34,7 +34,7 @@ let messages: MessageParam[] = [];
 
  function checkMessagesLength(messages:MessageParam[]):boolean
  {
-  if (messages.length>10)
+  if (messages.length>5)
   {
     resetMessagesForCheaperContext()
     return true
