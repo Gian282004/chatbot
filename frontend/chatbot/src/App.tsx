@@ -55,29 +55,25 @@ function App() {
 
         try {
             const res = await sendMessage(message);
+
             if (res.contextReset) {
-                setToast(true)
+                setToast(true);
                 setMessages([
                     { role: "user", content: message },
                     { role: "assistant", content: res.response }
                 ]);
-                setTimeout(() => {
-                    setToast(false)
-                }
-                    , 3000)
-            }
-            else{
+                setTimeout(() => setToast(false), 3000);
+            } else {
                 setMessages(prev => [
-                ...prev,
-                { role: "assistant", content: res.response }
-            ]);
+                    ...prev,
+                    { role: "assistant", content: res.response }
+                ]);
             }
-
-          
         } catch (error) {
             console.error("Error al enviar el mensaje:", error);
+        } finally {
+            setLoading(false);
         }
-        setLoading(false)
     }
 
     return (
